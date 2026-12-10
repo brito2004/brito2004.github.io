@@ -26,7 +26,7 @@
 <body>
     <a class="skip-link" href="#main" data-key="skip">Skip to content</a>
 
-    <header class="site-header wrap">
+    <header class="site-header container">
         <a class="site-name" href="#main">Matheus Brito</a>
         <nav class="site-nav" aria-label="Sections" data-key="nav_label" data-attr="aria-label">
             <a href="#work" data-key="nav_work">Work</a>
@@ -41,199 +41,223 @@
         </div>
     </header>
 
-    <main id="main" class="wrap">
+    <main id="main">
 
         <section class="hero">
-            <img class="hero-photo" src="assets/img/profile.jpg" width="112" height="112" alt="Portrait of Matheus Brito" data-key="photo_alt" data-attr="alt">
-            <h1>Matheus Brito <span data-key="role">Data Engineer</span></h1>
-            <p class="hero-text" data-key="hero_text">I build and optimize PySpark, Databricks and Delta Lake pipelines on tables with billions of records. My focus is incremental processing, performance and lower cost.</p>
-            <div class="actions">
-                <a class="button" id="cv-link" href="docs/MatheusBrito_Data_Engineer_EN.pdf" target="_blank" rel="noopener" data-key="cv">Open my CV (PDF)</a>
-                <a href="https://linkedin.com/in/matheus-britosilva" target="_blank" rel="noopener">LinkedIn</a>
-                <a href="mailto:matheus.brittoo2004@gmail.com" data-key="email">Email</a>
-            </div>
-
-            <figure class="runtime">
-                <figcaption data-key="runtime_caption">Daily processing time of a monitoring workload I optimized at Bradesco</figcaption>
-                <dl>
+            <div class="container hero-main">
+                <h1>Matheus Brito <span data-key="role">Data Engineer</span></h1>
+                <div class="hero-row">
                     <div>
-                        <dt data-key="before">Before</dt>
-                        <dd><span class="bar bar-before"></span><span data-key="runtime_before">4–5 h</span></dd>
+                        <p class="lead" data-key="hero_text">I build and optimize PySpark, Databricks and Delta Lake pipelines on tables with billions of records. My focus is incremental processing, performance and lower cost.</p>
+                        <div class="actions">
+                            <a class="button" id="cv-link" href="docs/MatheusBrito_Data_Engineer_EN.pdf" target="_blank" rel="noopener" data-key="cv">Open my CV (PDF)</a>
+                            <a href="https://linkedin.com/in/matheus-britosilva" target="_blank" rel="noopener">LinkedIn</a>
+                            <a href="mailto:matheus.brittoo2004@gmail.com" data-key="email">Email</a>
+                        </div>
                     </div>
-                    <div>
+                    <img class="hero-photo" src="assets/img/profile.jpg" width="720" height="720" fetchpriority="high" alt="Portrait of Matheus Brito" data-key="photo_alt" data-attr="alt">
+                </div>
+            </div>
+            <!-- The whole width is the old runtime; the solid slab is the new one, to scale. -->
+            <figure class="runtime container">
+                <dl>
+                    <div class="before">
+                        <dt data-key="before">Before</dt>
+                        <dd data-key="runtime_before">4–5 h</dd>
+                    </div>
+                    <div class="after">
                         <dt data-key="after">After</dt>
-                        <dd><span class="bar bar-after"></span><strong data-key="runtime_after">about 30 min</strong></dd>
+                        <dd data-key="runtime_after">about 30 min</dd>
                     </div>
                 </dl>
+                <figcaption data-key="runtime_caption">Daily processing time of a monitoring workload I optimized at Bradesco</figcaption>
             </figure>
         </section>
 
         <section id="work" class="section">
-            <div class="section-head">
-                <h2 data-key="work_title">Selected work</h2>
-                <p data-key="work_note">Projects at Bradesco, described without confidential details.</p>
-            </div>
-            <div class="rows">
-                <article>
-                    <h3 data-key="w1_title">From full overwrite to incremental sync</h3>
-                    <p data-key="w1_text">I refactored a pipeline that rewrote everything on each run. It now uses Delta Lake MERGE with a business key and a hash fingerprint, tracks state per customer and keeps SCD Type 4 history. The team reuses it as a module.</p>
-                    <p class="tech">PySpark, Delta Lake, MERGE, SCD Type 4</p>
-                </article>
-                <article>
-                    <h3 data-key="w2_title">Monitoring workload optimization</h3>
-                    <p data-key="w2_text">I took over an existing process and cut it from 4–5 hours to about 30 minutes a day. I read the physical plan and bytes scanned, then applied incremental processing, broadcast and left semi joins, and partition filters. Dependent tasks now refresh the alert and the dashboard.</p>
-                    <p class="tech">Spark, Databricks Workflows, data pruning</p>
-                </article>
-                <article>
-                    <h3 data-key="w3_title">KYC scoring tool</h3>
-                    <p data-key="w3_text">An automated, modular pipeline over 40+ tables that generates 35+ risk features per customer and flags registration anomalies. The score feeds 30+ audits.</p>
-                    <p class="tech">PySpark, Python, Isolation Forest</p>
-                </article>
-                <article>
-                    <h3 data-key="w4_title">Automated accounting audit</h3>
-                    <p data-key="w4_text">A daily job on a table with 30+ years of history. It loads only new partitions and keeps an SCD Type 2 event log through MERGE.</p>
-                    <p class="tech">Delta Lake, SCD Type 2, Databricks Workflows</p>
-                </article>
-                <article>
-                    <h3 data-key="w5_title">AI agent on a semantic layer</h3>
-                    <p data-key="w5_text">I described the tables, mapped their relationships and wrote parameterized example queries so people can ask questions in plain language. In production with 50+ users.</p>
-                    <p class="tech">Databricks Genie, SQL</p>
-                </article>
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-key="work_title">Selected work</h2>
+                    <p data-key="work_note">Projects at Bradesco, described without confidential details.</p>
+                </div>
+                <div class="cases">
+                    <article>
+                        <h3 data-key="w1_title">From full overwrite to incremental sync</h3>
+                        <p data-key="w1_text">I refactored a pipeline that rewrote everything on each run. It now uses Delta Lake MERGE with a business key and a hash fingerprint, tracks state per customer and keeps SCD Type 4 history. The team reuses it as a module.</p>
+                        <p class="tech">PySpark, Delta Lake, MERGE, SCD Type 4</p>
+                    </article>
+                    <article>
+                        <h3 data-key="w2_title">Monitoring workload optimization</h3>
+                        <p data-key="w2_text">I took over an existing process and cut it from 4–5 hours to about 30 minutes a day. I read the physical plan and bytes scanned, then applied incremental processing, broadcast and left semi joins, and partition filters. Dependent tasks now refresh the alert and the dashboard.</p>
+                        <p class="tech">Spark, Databricks Workflows, data pruning</p>
+                    </article>
+                    <article>
+                        <h3 data-key="w3_title">KYC scoring tool</h3>
+                        <p data-key="w3_text">An automated, modular pipeline over 40+ tables that generates 35+ risk features per customer and flags registration anomalies. The score feeds 30+ audits.</p>
+                        <p class="tech">PySpark, Python, Isolation Forest</p>
+                    </article>
+                    <article>
+                        <h3 data-key="w4_title">Automated accounting audit</h3>
+                        <p data-key="w4_text">A daily job on a table with 30+ years of history. It loads only new partitions and keeps an SCD Type 2 event log through MERGE.</p>
+                        <p class="tech">Delta Lake, SCD Type 2, Databricks Workflows</p>
+                    </article>
+                    <article>
+                        <h3 data-key="w5_title">AI agent on a semantic layer</h3>
+                        <p data-key="w5_text">I described the tables, mapped their relationships and wrote parameterized example queries so people can ask questions in plain language. In production with 50+ users.</p>
+                        <p class="tech">Databricks Genie, SQL</p>
+                    </article>
+                </div>
             </div>
         </section>
 
         <section id="experience" class="section">
-            <div class="section-head">
-                <h2 data-key="exp_title">Experience</h2>
-            </div>
-            <div class="rows">
-                <article>
-                    <h3>Data Auditor I <span>Bradesco</span></h3>
-                    <p class="date" data-key="e1_date">Nov 2025 – present</p>
-                    <p data-key="e1_text">Data pipelines for the bank’s audit department, in the Digital Intelligence area. I reduced processing costs by 80% in 3 projects with PySpark.</p>
-                </article>
-                <article>
-                    <h3><span class="job" data-key="e2_role">Data Analyst</span> <span>Vivo Vita</span></h3>
-                    <p class="date" data-key="e2_date">Aug 2025 – Oct 2025</p>
-                    <p data-key="e2_text">Automated report extraction and distribution, integrated multiple sources into Power BI and digitized manual processes with Power Automate and Power Apps.</p>
-                </article>
-                <article>
-                    <h3><span class="job" data-key="e3_role">Intern</span> <span>Bradesco</span></h3>
-                    <p class="date" data-key="e3_date">Aug 2023 – Jun 2025</p>
-                    <p data-key="e3_text">Power BI dashboards, data modeling in SQL Server and Python automation. I also built a Power Apps application to manage contracted services, with estimated savings of R$200,000.</p>
-                </article>
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-key="exp_title">Experience</h2>
+                </div>
+                <!-- Bars share one time axis: Aug 2023 to Dec 2026, 41 months. Set --from and --months when a job changes. -->
+                <div class="jobs">
+                    <article>
+                        <h3>Data Auditor I <span>Bradesco</span></h3>
+                        <p class="date" data-key="e1_date">Nov 2025 – present</p>
+                        <span class="span" style="--from: 27; --months: 14" aria-hidden="true"></span>
+                        <p data-key="e1_text">Data pipelines for the bank’s audit department, in the Digital Intelligence area. I reduced processing costs by 80% in 3 projects with PySpark.</p>
+                    </article>
+                    <article>
+                        <h3><span class="job" data-key="e2_role">Data Analyst</span> <span>Vivo Vita</span></h3>
+                        <p class="date" data-key="e2_date">Aug 2025 – Oct 2025</p>
+                        <span class="span" style="--from: 24; --months: 3" aria-hidden="true"></span>
+                        <p data-key="e2_text">Automated report extraction and distribution, integrated multiple sources into Power BI and digitized manual processes with Power Automate and Power Apps.</p>
+                    </article>
+                    <article>
+                        <h3><span class="job" data-key="e3_role">Intern</span> <span>Bradesco</span></h3>
+                        <p class="date" data-key="e3_date">Aug 2023 – Jun 2025</p>
+                        <span class="span" style="--from: 0; --months: 23" aria-hidden="true"></span>
+                        <p data-key="e3_text">Power BI dashboards, data modeling in SQL Server and Python automation. I also built a Power Apps application to manage contracted services, with estimated savings of R$200,000.</p>
+                    </article>
+                </div>
             </div>
         </section>
 
-        <section id="projects" class="section">
-            <div class="section-head">
-                <h2 data-key="proj_title">Personal projects</h2>
-            </div>
-            <div class="projects">
-                <article>
-                    <ol class="layers" aria-label="Progress by layer" data-key="layers_label" data-attr="aria-label">
-                        <li class="active"><strong>Bronze</strong> <span data-key="layer_bronze">Weather ingestion done</span></li>
-                        <li><strong>Silver</strong> <span data-key="layer_next">Next</span></li>
-                        <li><strong>Gold</strong> <span data-key="layer_planned">Planned</span></li>
-                    </ol>
-                    <h3>SmartMarket AI <span data-key="p1_status">In progress</span></h3>
-                    <p data-key="p1_text">A data platform for my family’s self-service convenience store. Idempotent ingestion of weather data into the Bronze layer is done. Next come sales, holidays and paydays, then demand forecasting.</p>
-                    <p class="tech">Python, PostgreSQL, Docker, Medallion</p>
-                </article>
-                <article>
-                    <img src="assets/img/projects/divine-essence.jpg" width="1280" height="720" loading="lazy" alt="Home page of the Divine Essence catalog" data-key="p2_alt" data-attr="alt">
-                    <h3>Divine Essence <span data-key="p2_status">In production</span></h3>
-                    <p data-key="p2_text">An online perfume catalog with a complete admin panel, automated tests and deployment on Railway.</p>
-                    <p class="tech">Node.js, Express, PostgreSQL</p>
-                    <p><a href="https://web-production-fd44e.up.railway.app/" target="_blank" rel="noopener" data-key="p2_link">Visit the site</a></p>
-                </article>
-            </div>
-            <div class="earlier">
-                <h3 data-key="old_title">Earlier analysis work</h3>
-                <ul>
-                    <li><a href="https://lookerstudio.google.com/u/0/reporting/56f5ef08-9a5b-4842-a654-e4d55aba38b0/page/dKROF" target="_blank" rel="noopener" data-key="old1">NBA historical data</a> <span data-key="old1_text">Looker Studio dashboard on player height and performance</span></li>
-                    <li><a href="docs/relatorio-bitcoin.pdf" target="_blank" rel="noopener" data-key="old2">Bitcoin price analysis</a> <span data-key="old2_text">Academic study with linear regression (PDF in Portuguese)</span></li>
-                </ul>
+        <section id="projects" class="section band">
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-key="proj_title">Personal projects</h2>
+                </div>
+                <div class="projects">
+                    <article>
+                        <ol class="layers" aria-label="Progress by layer" data-key="layers_label" data-attr="aria-label">
+                            <li class="active"><strong>Bronze</strong> <span data-key="layer_bronze">Weather ingestion done</span></li>
+                            <li><strong>Silver</strong> <span data-key="layer_next">Next</span></li>
+                            <li><strong>Gold</strong> <span data-key="layer_planned">Planned</span></li>
+                        </ol>
+                        <div>
+                            <h3>SmartMarket AI <span data-key="p1_status">In progress</span></h3>
+                            <p data-key="p1_text">A data platform for my family’s self-service convenience store. Idempotent ingestion of weather data into the Bronze layer is done. Next come sales, holidays and paydays, then demand forecasting.</p>
+                            <p class="tech">Python, PostgreSQL, Docker, Medallion</p>
+                        </div>
+                    </article>
+                    <article>
+                        <img src="assets/img/projects/divine-essence.jpg" width="1280" height="720" loading="lazy" alt="Home page of the Divine Essence catalog" data-key="p2_alt" data-attr="alt">
+                        <div>
+                            <h3>Divine Essence <span data-key="p2_status">In production</span></h3>
+                            <p data-key="p2_text">An online perfume catalog with a complete admin panel, automated tests and deployment on Railway.</p>
+                            <p class="tech">Node.js, Express, PostgreSQL</p>
+                            <p><a href="https://web-production-fd44e.up.railway.app/" target="_blank" rel="noopener" data-key="p2_link">Visit the site</a></p>
+                        </div>
+                    </article>
+                </div>
+                <div class="earlier">
+                    <h3 data-key="old_title">Earlier analysis work</h3>
+                    <ul>
+                        <li><a href="https://lookerstudio.google.com/u/0/reporting/56f5ef08-9a5b-4842-a654-e4d55aba38b0/page/dKROF" target="_blank" rel="noopener" data-key="old1">NBA historical data</a> <span data-key="old1_text">Looker Studio dashboard on player height and performance</span></li>
+                        <li><a href="docs/relatorio-bitcoin.pdf" target="_blank" rel="noopener" data-key="old2">Bitcoin price analysis</a> <span data-key="old2_text">Academic study with linear regression (PDF in Portuguese)</span></li>
+                    </ul>
+                </div>
             </div>
         </section>
 
         <section id="skills" class="section">
-            <div class="section-head">
-                <h2 data-key="skills_title">Skills and education</h2>
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-key="skills_title">Skills and education</h2>
+                </div>
+                <dl class="facts">
+                    <div>
+                        <dt data-key="s1">Data engineering</dt>
+                        <dd data-key="s1_text">PySpark, Apache Spark, Databricks (Workflows, Genie), Delta Lake</dd>
+                    </div>
+                    <div>
+                        <dt data-key="s2">Languages and databases</dt>
+                        <dd>SQL, Python, PostgreSQL, SQL Server</dd>
+                    </div>
+                    <div>
+                        <dt data-key="s3">BI and tools</dt>
+                        <dd>Power BI, Git, Docker, Node.js</dd>
+                    </div>
+                    <div>
+                        <dt data-key="s4">Education</dt>
+                        <dd>
+                            <ul>
+                                <li data-key="ed1">Postgraduate program in Data Science and Big Data, PUC Minas (in progress)</li>
+                                <li data-key="ed2">Technology degree in Systems Analysis and Development, Faculdade Impacta (2023–2025)</li>
+                                <li data-key="ed3">IT technician, Faculdade Flamingo (2020–2022)</li>
+                            </ul>
+                        </dd>
+                    </div>
+                    <div>
+                        <dt data-key="s5">Courses</dt>
+                        <dd data-key="s5_text">PySpark, Databricks AI/BI, SQL and NoSQL, Power BI, Scrum</dd>
+                    </div>
+                    <div>
+                        <dt data-key="s6">Spoken languages</dt>
+                        <dd data-key="s6_text">Portuguese (native), English (upper-intermediate)</dd>
+                    </div>
+                </dl>
             </div>
-            <dl class="facts">
-                <div>
-                    <dt data-key="s1">Data engineering</dt>
-                    <dd data-key="s1_text">PySpark, Apache Spark, Databricks (Workflows, Genie), Delta Lake</dd>
-                </div>
-                <div>
-                    <dt data-key="s2">Languages and databases</dt>
-                    <dd>SQL, Python, PostgreSQL, SQL Server</dd>
-                </div>
-                <div>
-                    <dt data-key="s3">BI and tools</dt>
-                    <dd>Power BI, Git, Docker, Node.js</dd>
-                </div>
-                <div>
-                    <dt data-key="s4">Education</dt>
-                    <dd>
-                        <ul>
-                            <li data-key="ed1">Postgraduate program in Data Science and Big Data, PUC Minas (in progress)</li>
-                            <li data-key="ed2">Technology degree in Systems Analysis and Development, Faculdade Impacta (2023–2025)</li>
-                            <li data-key="ed3">IT technician, Faculdade Flamingo (2020–2022)</li>
-                        </ul>
-                    </dd>
-                </div>
-                <div>
-                    <dt data-key="s5">Courses</dt>
-                    <dd data-key="s5_text">PySpark, Databricks AI/BI, SQL and NoSQL, Power BI, Scrum</dd>
-                </div>
-                <div>
-                    <dt data-key="s6">Spoken languages</dt>
-                    <dd data-key="s6_text">Portuguese (native), English (upper-intermediate)</dd>
-                </div>
-            </dl>
         </section>
 
         <section id="recommendations" class="section">
-            <div class="section-head">
-                <h2 data-key="rec_title">Recommendations</h2>
-            </div>
-            <div class="quotes">
-                <figure>
-                    <blockquote data-key="rec1_text">“His determination, willingness to participate and help people is his 'ace in the hole' that will certainly lead him to a successful professional trajectory. A professional with undeniable talent and overflowing values.”</blockquote>
-                    <figcaption>
-                        <img src="assets/img/recommendations/roberta.jpg" width="48" height="48" loading="lazy" alt="">
-                        <div><a href="https://www.linkedin.com/in/roberta-pereira-de-souza-1926452a9/" target="_blank" rel="noopener">Roberta Pereira de Souza</a> <span data-key="rec1_role">IT Coordinator at Banco Bradesco</span></div>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <blockquote data-key="rec2_text">“You are exceptional and will go far! A very intelligent professional and a human being with admirable energy, education, and positions. You deserve the world.”</blockquote>
-                    <figcaption>
-                        <img src="assets/img/recommendations/gabriela.jpg" width="48" height="48" loading="lazy" alt="">
-                        <div><a href="https://www.linkedin.com/in/gabriela-b-316b2897/" target="_blank" rel="noopener">Gabriela Borges</a> <span data-key="rec2_role">Operations Analyst at Banco Bradesco</span></div>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <blockquote data-key="rec3_text">“I have known Matheus for over a decade, and his core character has always been the same: an impressive combination of discipline, grit, and resilience. These qualities, combined with his technical competence and remarkable ability to learn, are the formula for his professional success.”</blockquote>
-                    <figcaption>
-                        <img src="assets/img/recommendations/matheus-nobrega.jpg" width="48" height="48" loading="lazy" alt="">
-                        <div><a href="https://www.linkedin.com/in/matheus-n%C3%B3brega-de-abreu-9867801aa/" target="_blank" rel="noopener">Matheus Nóbrega</a> <span data-key="rec3_role">IT Auditor at Banco Bradesco</span></div>
-                    </figcaption>
-                </figure>
-                <figure>
-                    <blockquote data-key="rec4_text">“Matheus is a very dedicated, proactive, and intelligent professional, with excellent technical knowledge in tools like Power BI and Excel. During the time we worked together, he always stood out for his ease of working in a team, his deep understanding of financial area processes, and especially for his remarkable ease in dealing with company executives.”</blockquote>
-                    <figcaption>
-                        <img src="assets/img/recommendations/regina.jpg" width="48" height="48" loading="lazy" alt="">
-                        <div><a href="https://www.linkedin.com/in/reginaabid/" target="_blank" rel="noopener">Regina Abid</a> <span data-key="rec4_role">Business Manager at Vivo</span></div>
-                    </figcaption>
-                </figure>
+            <div class="container">
+                <div class="section-head">
+                    <h2 data-key="rec_title">Recommendations</h2>
+                </div>
+                <div class="quotes">
+                    <figure>
+                        <blockquote data-key="rec1_text">“His determination, willingness to participate and help people is his 'ace in the hole' that will certainly lead him to a successful professional trajectory. A professional with undeniable talent and overflowing values.”</blockquote>
+                        <figcaption>
+                            <img src="assets/img/recommendations/roberta.jpg" width="48" height="48" loading="lazy" alt="">
+                            <div><a href="https://www.linkedin.com/in/roberta-pereira-de-souza-1926452a9/" target="_blank" rel="noopener">Roberta Pereira de Souza</a> <span data-key="rec1_role">IT Coordinator at Banco Bradesco</span></div>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <blockquote data-key="rec2_text">“You are exceptional and will go far! A very intelligent professional and a human being with admirable energy, education, and positions. You deserve the world.”</blockquote>
+                        <figcaption>
+                            <img src="assets/img/recommendations/gabriela.jpg" width="48" height="48" loading="lazy" alt="">
+                            <div><a href="https://www.linkedin.com/in/gabriela-b-316b2897/" target="_blank" rel="noopener">Gabriela Borges</a> <span data-key="rec2_role">Operations Analyst at Banco Bradesco</span></div>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <blockquote data-key="rec3_text">“I have known Matheus for over a decade, and his core character has always been the same: an impressive combination of discipline, grit, and resilience. These qualities, combined with his technical competence and remarkable ability to learn, are the formula for his professional success.”</blockquote>
+                        <figcaption>
+                            <img src="assets/img/recommendations/matheus-nobrega.jpg" width="48" height="48" loading="lazy" alt="">
+                            <div><a href="https://www.linkedin.com/in/matheus-n%C3%B3brega-de-abreu-9867801aa/" target="_blank" rel="noopener">Matheus Nóbrega</a> <span data-key="rec3_role">IT Auditor at Banco Bradesco</span></div>
+                        </figcaption>
+                    </figure>
+                    <figure>
+                        <blockquote data-key="rec4_text">“Matheus is a very dedicated, proactive, and intelligent professional, with excellent technical knowledge in tools like Power BI and Excel. During the time we worked together, he always stood out for his ease of working in a team, his deep understanding of financial area processes, and especially for his remarkable ease in dealing with company executives.”</blockquote>
+                        <figcaption>
+                            <img src="assets/img/recommendations/regina.jpg" width="48" height="48" loading="lazy" alt="">
+                            <div><a href="https://www.linkedin.com/in/reginaabid/" target="_blank" rel="noopener">Regina Abid</a> <span data-key="rec4_role">Business Manager at Vivo</span></div>
+                        </figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
     </main>
 
     <footer id="contact" class="site-footer">
-        <div class="wrap">
+        <div class="container">
             <h2 data-key="contact_title">Let’s talk about data</h2>
             <p><a class="contact-email" href="mailto:matheus.brittoo2004@gmail.com">matheus.brittoo2004@gmail.com</a></p>
             <p class="contact-links">
