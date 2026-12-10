@@ -146,21 +146,21 @@
                 </div>
                 <div class="projects">
                     <article>
-                        <ol class="layers" aria-label="Progress by layer" data-key="layers_label" data-attr="aria-label">
-                            <li class="active"><strong>Bronze</strong> <span data-key="layer_bronze">Weather ingestion done</span></li>
-                            <li><strong>Silver</strong> <span data-key="layer_next">Next</span></li>
-                            <li><strong>Gold</strong> <span data-key="layer_planned">Planned</span></li>
+                        <ol class="layers" aria-label="Architecture layers" data-key="layers_label" data-attr="aria-label">
+                            <li><strong>Bronze</strong> <span data-key="layer_bronze">Raw data</span></li>
+                            <li><strong>Silver</strong> <span data-key="layer_silver">Clean, standardized data</span></li>
+                            <li><strong>Gold</strong> <span data-key="layer_gold">Ready for analysis and AI</span></li>
                         </ol>
                         <div>
-                            <h3>SmartMarket AI <span data-key="p1_status">In progress</span></h3>
-                            <p data-key="p1_text">A data platform for my family’s self-service convenience store. Idempotent ingestion of weather data into the Bronze layer is done. Next come sales, holidays and paydays, then demand forecasting.</p>
+                            <h3>SmartMarket AI</h3>
+                            <p data-key="p1_text">A data platform for my family’s self-service convenience store, designed with a Medallion architecture. It aims to combine sales with weather, holidays and paydays to forecast demand and the risk of stockouts.</p>
                             <p class="tech">Python, PostgreSQL, Docker, Medallion</p>
                         </div>
                     </article>
                     <article>
                         <img src="assets/img/projects/divine-essence.jpg" width="1280" height="720" loading="lazy" alt="Home page of the Divine Essence catalog" data-key="p2_alt" data-attr="alt">
                         <div>
-                            <h3>Divine Essence <span data-key="p2_status">In production</span></h3>
+                            <h3>Divine Essence</h3>
                             <p data-key="p2_text">An online perfume catalog with a complete admin panel, automated tests and deployment on Railway.</p>
                             <p class="tech">Node.js, Express, PostgreSQL</p>
                             <p><a href="https://web-production-fd44e.up.railway.app/" target="_blank" rel="noopener" data-key="p2_link">Visit the site</a></p>

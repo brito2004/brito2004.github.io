@@ -4,7 +4,7 @@
 /* Hallmark · pre-emit critique: P4 H5 E4 S5 R4 V4 · weakest: E, the slab label is tight at 1280; it balances on two lines and the split turns horizontal under 60rem */
 /* Hallmark · hero-review: in-thread · 1 finding · 1 resolved · finish-review: in-thread · 5 findings · 5 resolved · gap: none */
 /* Hallmark · waive 26b · the only buttons are the language switch, never disabled · the Português, English and Español buttons always work on the Matheus Brito page */
-/* Hallmark · waive 38iii · a second line at a second size · the employer or project status sits on its own line under the job or project name */
+/* Hallmark · waive 38iii · a second line at a second size · the employer sits on its own line under the job name */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -86,7 +86,7 @@ a:active { color: var(--color-muted); }
 #experience { padding-top: 0; }
 .jobs article { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-template-rows: auto 1fr; column-gap: var(--gap-columns); padding-block: var(--space-xl); border-top: var(--rule-hair) solid var(--color-rule); }
 .jobs h3 { grid-column: 1 / span 4; }
-.jobs h3 span:not(.job), .projects h3 span { display: block; color: var(--color-muted); font-size: var(--text-md); font-weight: 400; letter-spacing: 0; line-height: 1.55; }
+.jobs h3 span:not(.job) { display: block; color: var(--color-muted); font-size: var(--text-md); font-weight: 400; letter-spacing: 0; line-height: 1.55; }
 .jobs .date { grid-column: 1 / span 4; grid-row: 2; }
 .jobs .span { grid-column: 5 / -1; grid-row: 1; align-self: start; height: 40px; background: linear-gradient(var(--color-ink), var(--color-ink)) no-repeat var(--color-paper-3); background-size: calc(var(--months) / 41 * 100%) 100%; background-position: calc(var(--from) / (41 - var(--months)) * 100%) 0; }
 .jobs article > p:last-child { grid-column: 5 / span 7; grid-row: 2; margin-top: var(--space-md); max-width: 65ch; }
@@ -103,7 +103,8 @@ a:active { color: var(--color-muted); }
 .layers li { display: flex; align-items: end; justify-content: space-between; gap: var(--space-md); padding: var(--space-lg); background: var(--color-paper-3); color: var(--color-ink); }
 .layers li + li { border-top: var(--rule-heavy) solid var(--color-paper-2); }
 .layers strong { font-size: var(--text-2xl); font-weight: 600; line-height: 1; letter-spacing: var(--tracking-display); }
-.layers .active { background: var(--color-ink); color: var(--color-paper); }
+.layers li:nth-child(2) { background: var(--color-field); }
+.layers li:last-child { background: var(--color-ink); color: var(--color-paper); }
 
 .earlier { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-lg) var(--gap-columns); margin-top: var(--space-3xl); padding-top: var(--space-lg); border-top: var(--rule-hair) solid var(--color-rule); }
 .earlier ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-lg) var(--gap-columns); }
@@ -174,6 +175,7 @@ a:active { color: var(--color-muted); }
   .hero-row { grid-template-columns: minmax(0, 1fr); }
   .hero-photo { order: -1; width: 44%; }
   .cases { row-gap: var(--space-xl); }
+  .layers li { flex-direction: column; align-items: start; justify-content: center; gap: var(--space-xs); padding: var(--space-md) var(--space-lg); }
   .cases article:first-child { padding-bottom: 0; }
   .cases, .facts, .earlier ul { grid-template-columns: minmax(0, 1fr); }
   .cases article:first-child h3, .cases article:first-child p { grid-column: 1; grid-row: auto; }
