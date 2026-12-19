@@ -17,7 +17,7 @@
     <meta name="twitter:card" content="summary_large_image">
 
     <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-    <link rel="preload" href="assets/fonts/archivo-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 
@@ -26,52 +26,54 @@
 <body>
     <a class="skip-link" href="#main" data-key="skip">Skip to content</a>
 
-    <header class="site-header container">
-        <a class="site-name" href="#main">Matheus Brito</a>
-        <nav class="site-nav" aria-label="Sections" data-key="nav_label" data-attr="aria-label">
-            <a href="#work" data-key="nav_work">Work</a>
-            <a href="#experience" data-key="nav_experience">Experience</a>
-            <a href="#projects" data-key="nav_projects">Projects</a>
-            <a href="#contact" data-key="nav_contact">Contact</a>
-        </nav>
-        <div class="lang" role="group" aria-label="Language" data-key="lang_label" data-attr="aria-label">
-            <button type="button" data-lang="pt" aria-label="Português">PT</button>
-            <button type="button" data-lang="en" aria-label="English">EN</button>
-            <button type="button" data-lang="es" aria-label="Español">ES</button>
+    <header class="site-header">
+        <div class="container site-bar">
+            <a class="site-name" href="#main">Matheus Brito</a>
+            <nav class="site-nav" aria-label="Sections" data-key="nav_label" data-attr="aria-label">
+                <a href="#work" data-key="nav_work">Work</a>
+                <a href="#experience" data-key="nav_experience">Experience</a>
+                <a href="#projects" data-key="nav_projects">Projects</a>
+                <a href="#contact" data-key="nav_contact">Contact</a>
+            </nav>
+            <div class="lang" role="group" aria-label="Language" data-key="lang_label" data-attr="aria-label">
+                <button type="button" data-lang="pt" aria-label="Português">PT</button>
+                <button type="button" data-lang="en" aria-label="English">EN</button>
+                <button type="button" data-lang="es" aria-label="Español">ES</button>
+            </div>
         </div>
     </header>
 
     <main id="main">
 
         <section class="hero">
-            <div class="container hero-main">
-                <h1>Matheus Brito <span data-key="role">Data Engineer</span></h1>
-                <div class="hero-row">
-                    <div>
-                        <p class="lead" data-key="hero_text">I build and optimize PySpark, Databricks and Delta Lake pipelines on tables with billions of records. My focus is incremental processing, performance and lower cost.</p>
-                        <div class="actions">
-                            <a class="button" id="cv-link" href="docs/MatheusBrito_Data_Engineer_EN.pdf" target="_blank" rel="noopener" data-key="cv">Open my CV (PDF)</a>
-                            <a href="https://linkedin.com/in/matheus-britosilva" target="_blank" rel="noopener">LinkedIn</a>
-                            <a href="mailto:matheus.brittoo2004@gmail.com" data-key="email">Email</a>
-                        </div>
+            <div class="container hero-grid">
+                <div class="hero-text">
+                    <h1>Matheus Brito <span data-key="role">Data Engineer</span></h1>
+                    <p class="lead" data-key="hero_text">I build and optimize PySpark, Databricks and Delta Lake pipelines on tables with billions of records. My focus is incremental processing, performance and lower cost.</p>
+                    <div class="actions">
+                        <a class="button button-primary" id="cv-link" href="docs/MatheusBrito_Data_Engineer_EN.pdf" target="_blank" rel="noopener" data-key="cv">Open my CV (PDF)</a>
+                        <a class="button" href="https://linkedin.com/in/matheus-britosilva" target="_blank" rel="noopener">LinkedIn</a>
+                        <a class="text-link" href="mailto:matheus.brittoo2004@gmail.com" data-key="email">Email</a>
                     </div>
+                </div>
+                <!-- One surface: the portrait, the old runtime struck out, and the new runtime as a reading. -->
+                <div class="hero-panel panels">
                     <img class="hero-photo" src="assets/img/profile.jpg" width="720" height="720" fetchpriority="high" alt="Portrait of Matheus Brito" data-key="photo_alt" data-attr="alt">
+                    <figure class="runtime">
+                        <figcaption data-key="runtime_caption">Daily processing time of a monitoring workload I optimized at Bradesco</figcaption>
+                        <dl>
+                            <div class="before">
+                                <dt data-key="before">Before</dt>
+                                <dd data-key="runtime_before">4–5 h</dd>
+                            </div>
+                            <div class="after">
+                                <dt data-key="after">After</dt>
+                                <dd data-key="runtime_after">about 30 min</dd>
+                            </div>
+                        </dl>
+                    </figure>
                 </div>
             </div>
-            <!-- The whole width is the old runtime; the solid slab is the new one, to scale. -->
-            <figure class="runtime container">
-                <dl>
-                    <div class="before">
-                        <dt data-key="before">Before</dt>
-                        <dd data-key="runtime_before">4–5 h</dd>
-                    </div>
-                    <div class="after">
-                        <dt data-key="after">After</dt>
-                        <dd data-key="runtime_after">about 30 min</dd>
-                    </div>
-                </dl>
-                <figcaption data-key="runtime_caption">Daily processing time of a monitoring workload I optimized at Bradesco</figcaption>
-            </figure>
         </section>
 
         <section id="work" class="section">
@@ -80,8 +82,8 @@
                     <h2 data-key="work_title">Selected work</h2>
                     <p data-key="work_note">Projects at Bradesco, described without confidential details.</p>
                 </div>
-                <div class="cases">
-                    <article>
+                <div class="cases panels">
+                    <article class="case-lead">
                         <h3 data-key="w1_title">From full overwrite to incremental sync</h3>
                         <p data-key="w1_text">I refactored a pipeline that rewrote everything on each run. It now uses Delta Lake MERGE with a business key and a hash fingerprint, tracks state per customer and keeps SCD Type 4 history. The team reuses it as a module.</p>
                         <p class="tech">PySpark, Delta Lake, MERGE, SCD Type 4</p>
@@ -117,7 +119,7 @@
                 </div>
                 <!-- Bars share one time axis: Aug 2023 to Dec 2026, 41 months. Set --from and --months when a job changes. -->
                 <div class="jobs">
-                    <article>
+                    <article class="current">
                         <h3>Data Auditor I <span>Bradesco</span></h3>
                         <p class="date" data-key="e1_date">Nov 2025 – present</p>
                         <span class="span" style="--from: 27; --months: 14" aria-hidden="true"></span>
@@ -144,7 +146,7 @@
                 <div class="section-head">
                     <h2 data-key="proj_title">Personal projects</h2>
                 </div>
-                <div class="projects">
+                <div class="projects panels">
                     <article>
                         <ol class="layers" aria-label="Architecture layers" data-key="layers_label" data-attr="aria-label">
                             <li><strong>Bronze</strong> <span data-key="layer_bronze">Raw data</span></li>
