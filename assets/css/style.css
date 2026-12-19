@@ -65,22 +65,20 @@ a:active { color: var(--color-accent-hover); }
 
 /* 3. Hero: the text, then one panel holding the portrait and the reading */
 .hero { display: grid; align-items: center; min-height: calc(100svh - var(--nav-height)); padding-block: var(--space-2xl); }
-.hero-grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: var(--space-3xl); align-items: end; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--space-3xl); align-items: end; }
 .hero h1 { max-width: 12ch; line-height: 1.02; }
 .hero h1 span { display: block; margin-top: var(--space-sm); font-size: var(--text-2xl); letter-spacing: -0.02em; line-height: 1.15; }
 .hero .lead { margin-top: var(--space-lg); max-width: 44ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-xl); }
 
-.hero-panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto; }
-.hero-photo { grid-column: 1; grid-row: 1 / span 2; width: 100%; height: 100%; aspect-ratio: 1; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.hero-photo { width: clamp(112px, 11vw, 160px); aspect-ratio: 1; margin-bottom: var(--space-xl); border-radius: var(--radius-card); object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.hero-panel { grid-template-columns: minmax(0, 1fr); }
 .runtime, .runtime dl { display: contents; }
 .runtime figcaption, .runtime dl > div { background: var(--color-paper-2); padding: var(--space-xl); }
-.runtime figcaption { grid-column: 2; grid-row: 1; color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.4; }
+.runtime figcaption { color: var(--color-ink-2); font-size: var(--text-lead); line-height: 1.4; }
 .runtime dt { color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; }
 .runtime dd { font-family: var(--font-outlier); font-variant-numeric: tabular-nums slashed-zero; }
-.runtime .before { grid-column: 2; grid-row: 2; }
 .runtime .before dd { margin-top: var(--space-2xs); color: var(--color-muted); font-size: var(--text-xl); text-decoration: line-through; text-decoration-thickness: 2px; }
-.runtime .after { grid-column: 1 / -1; grid-row: 3; }
 .runtime .after dd { margin-top: var(--space-xs); color: var(--color-ink); font-size: var(--text-reading); line-height: 1; letter-spacing: -0.04em; text-wrap: balance; }
 
 /* 4. Sections */
@@ -178,7 +176,7 @@ a:active { color: var(--color-accent-hover); }
 }
 
 @media (max-width: 40rem) {
-  .hero-panel { grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
+  .hero-photo { width: 96px; margin-bottom: var(--space-lg); }
   .runtime figcaption { padding: var(--space-md); font-size: var(--text-md); }
   .runtime dl > div { padding: var(--space-md); }
   .cases article, .projects article > div { padding: var(--space-lg); }
