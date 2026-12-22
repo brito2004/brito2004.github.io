@@ -77,7 +77,7 @@ const translations = {
         rec3_role: 'Auditor de Tecnologia da Informação no Banco Bradesco',
         rec4_text: '“O Matheus é um profissional muito dedicado, proativo e inteligente, com excelente conhecimento técnico em ferramentas como Power BI e Excel. Durante o tempo em que trabalhamos juntos, ele sempre se destacou pela facilidade de trabalhar em equipe, pelo profundo conhecimento dos processos da área financeira e, principalmente, pela notável desenvoltura ao tratar com executivos da empresa.”',
         rec4_role: 'Gerente de Negócios da Vivo',
-        contact_title: 'Vamos conversar sobre dados',
+        contact_title: 'Tem um pipeline lento ou caro demais? Vamos conversar.',
         location: 'São Paulo, Brasil'
     },
     es: {
@@ -157,7 +157,7 @@ const translations = {
         rec3_role: 'Auditor de Tecnologías de la Información en Banco Bradesco',
         rec4_text: '“Matheus es un profesional muy dedicado, proactivo e inteligente, con excelente conocimiento técnico en herramientas como Power BI y Excel. Durante el tiempo que trabajamos juntos, siempre se destacó por su facilidad para trabajar en equipo, su profundo conocimiento de los procesos del área financiera y, principalmente, por su notable soltura al tratar con ejecutivos de la empresa.”',
         rec4_role: 'Gerente de Negocios en Vivo',
-        contact_title: 'Hablemos de datos',
+        contact_title: '¿Tienes un pipeline demasiado lento o caro? Hablemos.',
         location: 'São Paulo, Brasil'
     }
 };

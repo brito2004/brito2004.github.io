@@ -1,11 +1,3 @@
-/* Hallmark · shape: Index in panels (draw 0cf2f4 swapped from Long Document: a recruiter scans, prose hides the CV) · genre: modern-minimal · theme: Console (deal 1/3, seed portfolio-data-engineer-recruiters-9cd1·bdb7f917·2026-12-19·r0) · redesign: full · copy: verbatim · job: hire
- * hero: Stage · nav: three-part bar (swapped from masthead) · footer: statement (swapped from index columns, no sitemap) · imagery: own portrait, one capture · signature: the runtime as a reading, 4 to 5 h struck and about 30 min set large in the measured face · console: paper, graphite in dark, amber the only signal (the cool signal dropped, the owner asked for one accent)
- * axes: light/grotesk-sans/chromatic-amber · posture: restrained · modes: light+dark · draw: 0cf2f4 · contrast: pass · fold: pass · v2.0.0 */
-/* Hallmark · pre-emit critique: P4 H5 E4 S4 R5 V4 · weakest: S, a panel bento could be any engineer's; the hero reading and the bars on one time axis are his own figures, so they carry it */
-/* Hallmark · hero-review: in-thread · 2 findings (reading wrapped, dead band under the hero) · 2 resolved · finish-review: in-thread · 3 findings (nav 1px past the fold, email wrapping at 320, panel too small for 44c) · 3 resolved · gap: none */
-/* Hallmark · waive 26b · the only buttons are the PT, EN and ES language switch, never disabled · nothing on the Matheus Brito page can be turned off */
-/* Hallmark · dismissed render · the fallback is the file:// shot, where the browser refuses the crossorigin preload; over http both faces load (Host Grotesk, Atkinson Hyperlegible Mono measured) */
-/* Hallmark · dismissed 41 · the panels, the band and the footer read the dark values from the graphite block, where ink also swaps to oklch 95%; text colour comes from body and the heads */
 @import url("./tokens.css");
 @import url("./base.css");
 
@@ -71,7 +63,7 @@ a:active { color: var(--color-accent-hover); }
 .hero .lead { margin-top: var(--space-lg); max-width: 44ch; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-md); margin-top: var(--space-xl); }
 
-.hero-photo { width: clamp(112px, 11vw, 160px); aspect-ratio: 1; margin-bottom: var(--space-xl); border-radius: var(--radius-card); object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.hero-photo { width: clamp(112px, 11vw, 160px); aspect-ratio: 1; margin-bottom: var(--space-xl); border-radius: var(--radius-card); object-fit: cover; }
 .hero-panel { grid-template-columns: minmax(0, 1fr); }
 .runtime, .runtime dl { display: contents; }
 .runtime figcaption, .runtime dl > div { background: var(--color-paper-2); padding: var(--space-xl); }
@@ -116,7 +108,8 @@ a:active { color: var(--color-accent-hover); }
 .projects h3 { font-size: var(--text-2xl); line-height: 1.1; }
 .projects p:not(.tech) { margin-top: var(--space-md); max-width: 58ch; }
 .projects p:last-child:not(.tech) { margin-top: var(--space-md); }
-.projects img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-right: var(--rule-hair) solid var(--color-rule); filter: grayscale(1); }
+.projects img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; object-position: top; border-right: var(--rule-hair) solid var(--color-rule); filter: grayscale(1); transition: filter var(--dur-long) var(--ease-out); }
+.projects article:hover img, .projects article:focus-within img { filter: none; }
 .layers { display: grid; grid-template-rows: repeat(3, minmax(0, 1fr)); aspect-ratio: 16 / 9; border-right: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-3); }
 .layers li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-md); padding-inline: var(--space-xl); }
 .layers li + li { border-top: var(--rule-hair) solid var(--color-rule); }
